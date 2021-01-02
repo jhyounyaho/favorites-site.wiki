@@ -25,12 +25,29 @@ ex)
 commit 5c9efddee027b564cef910cee1a4e3f712c0c4aa (HEAD -> master)               Author: jhyounyaho                                                                                          Date:   Sat Jan 2 22:56:45 2021 +0900                                                                                                                                                                                                                                                 설명 업데이트                                                                                                                                                                                                                                                                           commit a02ae7a015cc1bde91180396125e9699d6bc2e12                                          Author: jhyounyaho                                                                                                                                 Date:   Sat Jan 2 22:55:05 2021 +0900                                                                                                                                                                                                                                                           사이트 설명 추가                                                      
 
 ## git checkout                                                     
+체크아웃하다:checkout으로 원하는 지점으로 파일을 되돌릴 수 있다. 
 git checkout a02ae7a015cc1bde91180396125e9699d6bc2e12
 git checkout a02ae7a
 되돌리려는 커밋의 앞 7자리 커밋 아이디 or  전체 커밋 아이디
 
 git checkout  -
 최신 커밋으로 되돌리기 
+
+## git remote add origit 레포지토리 주소
+원격저장소에 커밋을 올리기 위해 원격저장소 주소를 입력한다. 
+
+## git push origin master
+푸시: 로컬저장소에 있는 커밋들을 push 명령어로 원격저장소에 올린다. 
+
+## git clone 레포지토리 주소 .
+clone으로 다운 받아야 log 볼 수 있다. 
+. 은 현재 디렉토리에 클론 받겠다는 의미 
+
+## git pull origin master
+풀: 원격저장소에 새로운 커밋이 있다면 그걸 내 로컬저장소에 받아오라는 명령어 
+
+
+
 
 
 
