@@ -1,4 +1,4 @@
-### Vue는 무엇인가?
+## Vue는 무엇인가?
 
 MVVM 패턴의 뷰모델(ViewModel) 레이어에 해당하는 화면(View)단 라이브러리  
 ![vuejs_mvvm](https://user-images.githubusercontent.com/42309919/103294353-13bfef80-4a35-11eb-9fec-3b69c99c8af8.PNG)
@@ -13,12 +13,6 @@ MVVM 패턴의 뷰모델(ViewModel) 레이어에 해당하는 화면(View)단 �
 props: 부모 -> 자식  
 event $emit: 자식 -> 부모
 
-### HTTP 통신 라이브러리 (axios)
-
-axios  
-.http method(url, data)  
-.then((res) => { 성공시 로직 })  
-.catch((err) => { 실패시 로직 })
 
 ### 템플릿 문법 - vue 디렉티브 ( v-XXX )
 
@@ -107,3 +101,10 @@ https://vuejs.org/v2/examples/modal.html
 ### Transition 
 https://vuejs.org/v2/guide/transitions.html#Transition-Classes
 ![vuejs_transition](https://user-images.githubusercontent.com/42309919/103492752-5851ed80-4e70-11eb-8e3a-0fe1dc729cf5.PNG)
+
+### HTTP 통신 라이브러리 (axios)
+axios  
+.http method(url, data)  
+.then((res) => { 성공시 로직 })  
+.catch((err) => { 실패시 로직 })
+
