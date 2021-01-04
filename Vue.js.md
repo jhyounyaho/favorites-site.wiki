@@ -117,6 +117,12 @@ React의 Flux 패턴에서 기인함.
 2. 컴포넌트 간 데이터 전달 명시              
 3. 여러 개의 컴포넌트에서 같은 데이터를 업데이트 할 때 동기화 문제         
 
+### Vuex 기술 요소 
+state: 여러 컴포넌트에 공유되는 데이터 data          
+getters: 연산된 state 값을 접근하는 속성 computed         
+mutations: state 값을 변경하는 이벤트 로직 / 메서드 methods           
+actions: 비동기 처리 로직을 선언하는 메서드 async methods               
+
 ![vuejs_flux](https://user-images.githubusercontent.com/42309919/103531260-5158c880-4ecc-11eb-8ba4-a2b69e0e4107.PNG)
 ![vuejs_MVC_Flux](https://user-images.githubusercontent.com/42309919/103531263-53228c00-4ecc-11eb-9cd9-58d4815b9bdd.PNG)
 ![vuejs_MVC_weakness](https://user-images.githubusercontent.com/42309919/103531264-53228c00-4ecc-11eb-89e8-71bdb55b2654.PNG)
