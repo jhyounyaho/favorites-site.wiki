@@ -117,4 +117,9 @@ React의 Flux 패턴에서 기인함.
 2. 컴포넌트 간 데이터 전달 명시              
 3. 여러 개의 컴포넌트에서 같은 데이터를 업데이트 할 때 동기화 문제         
 
-
+![vuejs_flux](https://user-images.githubusercontent.com/42309919/103531260-5158c880-4ecc-11eb-8ba4-a2b69e0e4107.PNG)
+![vuejs_MVC_Flux](https://user-images.githubusercontent.com/42309919/103531263-53228c00-4ecc-11eb-9cd9-58d4815b9bdd.PNG)
+![vuejs_MVC_weakness](https://user-images.githubusercontent.com/42309919/103531264-53228c00-4ecc-11eb-89e8-71bdb55b2654.PNG)
+![vuejs_flux_oneway](https://user-images.githubusercontent.com/42309919/103531266-53bb2280-4ecc-11eb-818b-00a0195ae596.PNG)
+![vuwjs_Vuex](https://user-images.githubusercontent.com/42309919/103531267-53bb2280-4ecc-11eb-86b9-b6753b6183c1.PNG)
+![vuwjs_Vuex2](https://user-images.githubusercontent.com/42309919/103531269-5453b900-4ecc-11eb-8ef5-f22d4780aba1.PNG)
