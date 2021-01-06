@@ -147,3 +147,10 @@ actions: 비동기 처리 로직을 선언하는 메서드 async methods
 ![vuejs_vuex_actions2](https://user-images.githubusercontent.com/42309919/103719981-a2bca100-500d-11eb-9e1d-aef3d42c629b.PNG)
 ![vuejs_vuex_actions3](https://user-images.githubusercontent.com/42309919/103719984-a3edce00-500d-11eb-995e-c0d80db2a3d9.PNG)
 
+## Helper
+각 속성들을 더 쉽게 사용하는 방법              
+Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법             
+state -> mapState              
+getters -> mapGetters               
+mutations -> mapMutations              
+actions -> mapActions             
