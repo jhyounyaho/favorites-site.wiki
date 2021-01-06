@@ -93,6 +93,23 @@ Vue CLI v4.5.9
 ? Please pick a preset: Default ([Vue 2] babel, eslint)
 ? Pick the package manager to use when installing dependencies: NPM                           
 
+### CLI 2.x vs CLI 3.x
+- 명령어           
+2.x: vue init            
+3.x: vue create or vue.cmd create           
+           
+- 웹팩 설정 파일            
+2.x: 노출 O           
+3.x: 노출 x           
+           
+- 프로젝트 구성           
+2.x: 깃헙의 템플릿 다운로드           
+3.x: 플러그인 기반으로 기능 추가           
+           
+- ES6 이해도           
+2.x: 필요 x           
+3.x: 필요 o            
+                      
 ## Vue.js 알아두면 좋은 기능들 
 ### Modal 
 https://vuejs.org/v2/examples/modal.html
