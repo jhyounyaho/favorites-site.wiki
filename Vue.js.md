@@ -95,16 +95,17 @@ Vue CLI v4.5.9
 
 ### CLI 2.x vs CLI 3.x
 - 명령어           
-2.x: vue init            
-3.x: vue create or vue.cmd create           
+2.x: vue init '프로젝트 템플릿 이름' '파일위치'           
+3.x: vue create or vue.cmd create '프로젝트 이름'           
            
-- 웹팩 설정 파일            
+- 웹팩 설정 파일 (webpack.config.js)            
 2.x: 노출 O           
 3.x: 노출 x           
            
 - 프로젝트 구성           
-2.x: 깃헙의 템플릿 다운로드           
-3.x: 플러그인 기반으로 기능 추가           
+2.x: 깃헙의 템플릿 다운로드                
+npm install 로 node_modules 다운 받아야한다.                 
+3.x: 플러그인 기반으로 기능 추가                        
            
 - ES6 이해도           
 2.x: 필요 x           
