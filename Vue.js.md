@@ -153,4 +153,25 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법
 state -> mapState              
 getters -> mapGetters               
 mutations -> mapMutations              
-actions -> mapActions             
+actions -> mapActions
+
+#### helper              
+![vuejs_helper](https://user-images.githubusercontent.com/42309919/103765513-a299c100-5060-11eb-9167-e09e1e27a846.PNG)
+
+#### helper - mapState
+![vuejs_helper_mapState](https://user-images.githubusercontent.com/42309919/103765505-9f063a00-5060-11eb-9e6a-b52b3a2a035c.PNG)
+
+#### helper - mapGetters
+![vuejs_helper_mapGetters](https://user-images.githubusercontent.com/42309919/103765508-a0cffd80-5060-11eb-9d56-fe144245b5b7.PNG)
+
+#### helper - mapMutations  
+![vuejs_helper_mapMutations](https://user-images.githubusercontent.com/42309919/103765510-a1689400-5060-11eb-9e06-4e0237053a5d.PNG)
+
+#### helper - mapActions   
+![vuejs_helper_mapActions](https://user-images.githubusercontent.com/42309919/103765512-a2012a80-5060-11eb-89b9-fc4658171c4b.PNG)
+
+#### helper - module 
+![vuejs_module1](https://user-images.githubusercontent.com/42309919/103765514-a3325780-5060-11eb-94b2-67eb944d2b80.PNG)
+![vuejs_module2](https://user-images.githubusercontent.com/42309919/103765517-a3325780-5060-11eb-9265-5db1837c7833.PNG)
+![vuejs_module3](https://user-images.githubusercontent.com/42309919/103765519-a3caee00-5060-11eb-8642-00554cd9ece3.PNG)
+
