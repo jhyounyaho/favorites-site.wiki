@@ -130,13 +130,18 @@ actions: 비동기 처리 로직을 선언하는 메서드 async methods
 ![vuejs_flux_oneway](https://user-images.githubusercontent.com/42309919/103531266-53bb2280-4ecc-11eb-818b-00a0195ae596.PNG)
 ![vuwjs_Vuex](https://user-images.githubusercontent.com/42309919/103531267-53bb2280-4ecc-11eb-86b9-b6753b6183c1.PNG)
 ![vuwjs_Vuex2](https://user-images.githubusercontent.com/42309919/103531269-5453b900-4ecc-11eb-8ef5-f22d4780aba1.PNG)
-### Vuex - state data 역할 꼭 mutaions 에서 변경해줘야한다. 데이터 변경 추적을 위해! 
+               
+### Vuex - state data 와 같은 역할 
 ![vuejs_state](https://user-images.githubusercontent.com/42309919/103719971-9f291a00-500d-11eb-8774-02c84509b27b.PNG)
+                
+### Vuex - getters computed 와 같은 역할 
 ![vuejs_getters](https://user-images.githubusercontent.com/42309919/103719974-9fc1b080-500d-11eb-8e86-ba885a862cab.PNG)
-### Vuex - mutations state 변경하는 methods 역할 코드는 여기에!
+                
+### Vuex - mutations methods 와 같은 역할
 ![vuwjs_mutations](https://user-images.githubusercontent.com/42309919/103719978-a2240a80-500d-11eb-95dc-ee17ea228127.PNG)
 ![vuwjs_mutations_commit](https://user-images.githubusercontent.com/42309919/103719980-a2240a80-500d-11eb-83aa-4b6897b14adc.PNG)
 ![vuwjs_mutations2](https://user-images.githubusercontent.com/42309919/103719986-a3edce00-500d-11eb-94a0-6e02bf2bc1c5.PNG)
+                    
 ### Vuex - actions 비동기 코드는 여기에! 
 ![vuejs_vuex_actions1](https://user-images.githubusercontent.com/42309919/103719982-a3553780-500d-11eb-8f70-8ddc741d39e7.PNG)
 ![vuejs_vuex_actions2](https://user-images.githubusercontent.com/42309919/103719981-a2bca100-500d-11eb-9e1d-aef3d42c629b.PNG)
