@@ -78,6 +78,8 @@ https://cli.vuejs.org/
 [Vue CLI 2.X]
 vue init '프로젝트 템플릿 유형' '프로젝트 폴더 위치'
 vue init webpack-simple '프로젝트 폴더 위치'
+ex)
+vue.cmd init webpack-simple vue-news       
 
 [Vue CLI 3.X]
 vue create '프로젝트 폴더 위치'
@@ -91,7 +93,10 @@ vue create vue-cli
 => version 4 이상일 경우 create 로 설치
 Vue CLI v4.5.9
 ? Please pick a preset: Default ([Vue 2] babel, eslint)
-? Pick the package manager to use when installing dependencies: NPM                           
+? Pick the package manager to use when installing dependencies: NPM         
+
+ex) vue.cmd create vue-cli3       
+npm i -g @vue/cli                           
 
 ### CLI 2.x vs CLI 3.x
 - 명령어           
