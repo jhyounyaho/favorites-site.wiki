@@ -2,9 +2,9 @@
 컴포넌트 재활용 하기 
 
 ### HOC 컴포넌트 구조 
-Mixin에 비해 'JobsView' HOC 컴포넌트가 하나 더 있다.
+Mixin에 비해 'listView' HOC 컴포넌트가 하나 더 있다.
 단점 : 컴포넌트 깊이가 깊어져 파악하기 힘들어 질 수 있다.  
-![vuejs_hoc1](https://user-images.githubusercontent.com/42309919/104140849-e856e080-53f6-11eb-9465-74c495e19486.PNG)
+![vuejs_hoc1](https://user-images.githubusercontent.com/42309919/104141191-d7a76a00-53f8-11eb-8f7c-b4200b02f5e8.PNG)
 
 ### Mixin 컴포넌트 구조 
 HOC에 비해 컴포넌트가 심플 
