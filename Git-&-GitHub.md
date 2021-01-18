@@ -110,7 +110,19 @@ clone으로 다운 받아야 log 볼 수 있다.
 ## git pull origin master
 풀: 원격저장소에 새로운 커밋이 있다면 그걸 내 로컬저장소에 받아오라는 명령어 
 
+## GitHub 저장소 만들기
+#### git remote 
+현재 원격저장소 확인 
 
+## 다루지 않을 파일 설정
+.gitignore 
+ex) package, 보안(pwd)
+
+## Github의 소스 내려받기 
+
+## 작업 주고받기 
+## 브랜치 주고받기 
+## 충돌 해결하기 
 
 
 
