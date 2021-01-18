@@ -3,59 +3,87 @@ Welcome to the favorites-site wiki!
 # Git Bash
 
 ## git 저장소 만들기 
-### git
+#### git
 Git 기본 명령어에 대한 안내
 
-### git init
+#### git init
 로컬 저장소 만들기 
+소스트리: + > create 
 
-### git config --global user.emil "GitHub의 계정 정보 email"
-### git config --global user.name "jhyounyaho"
+#### git config --global user.emil "GitHub의 계정 정보 email"
+#### git config --global user.name "jhyounyaho"
 GitHub 계정 정보 등록 
+소스트리: 저장된 정보로 자동 연결 
 
-### git status 
+#### git status 
 파일 상태를 볼 수 있다.
 Untracked files 
+소스트리: 파일 상태 
 
 ## 현재 시점을 저장하기 
-### git add REAME.txt 
+#### git add REAME.txt 
 커밋에 추가할 파일 선택
+소스트리: 파일상태 > +
 
-### git add -A
-### git add .  
+#### git add -A
+#### git add .  
 
-### git commit -m "커밋에 대한 상세 설명"
+#### git commit -m "커밋에 대한 상세 설명"
 설명을 잘 적어놓아야 이 파일을 왜 만들었는지, 왜 수정했는지 알 수 있고, 해당 버전을 찾아 그 버전으로 코드를 바꾸기 수월하다. 
+소스트리: 파일상태 > 하단 메시지 작성 > 커밋 
 
-### git log
+#### git log
                                                                                            
 커밋한 로그 확인 
 ex) 
-commit 5c9efddee027b564cef910cee1a4e3f712c0c4aa (HEAD -> master)                      Author: jhyounyaho                                                                                                 Date:   Sat Jan 2 22:56:45 2021 +0900                                                                                                                                                                                                                                                          설명 업데이트                                                                                                                                                                                                                                                                                 commit a02ae7a015cc1bde91180396125e9699d6bc2e12                                               Author: jhyounyaho                                                                                                                                            Date:   Sat Jan 2 22:55:05 2021 +0900                                                                                                                                                                                                                                                                    사이트 설명 추가                                                      
+commit 5c9efddee027b564cef910cee1a4e3f712c0c4aa (HEAD -> master)                      Author: jhyounyaho                                                                                                 Date:   Sat Jan 2 22:56:45 2021 +0900                                                                                                                                                                                                                                                          설명 업데이트                                                                                                                                                                                                                                                                                 commit a02ae7a015cc1bde91180396125e9699d6bc2e12                                               Author: jhyounyaho                                                                                                                                            Date:   Sat Jan 2 22:55:05 2021 +0900                                                                                                                                                                                                                                                                    사이트 설명 추가         
+
+#### git log --graph --all --decorate 
+소스트리에서 보는 것 처럼 git history 를 시각적으로 볼 수 있다.                                              
                                         
 ## 과거로 돌아가기 - Reset
-### git reset 커밋번호 --hard 
+#### git reset 커밋번호 --hard 
 과거로 돌아가기 - 원하는 지점으로 파일을 되돌릴 수 있다.
 특징 : 이전 log 삭제 
+소스트리: history > log 우클릭 > 이 커밋까지 현재 브랜치를 초기화 > hard
 
 ## 과거로 돌아가기 - Revert
-### git revert 커밋번호 
+#### git revert 커밋번호 
 과거로 돌아가기 - 원하는 지점으로 파일을 되돌릴 수 있다.
 특징 : 이전 version의 상태로 돌아가고 새로운 캡슐로 (log) 로 저장된다. 
+소스트리: history > log 우클릭 > 이 커밋까지 현재 브랜치를 초기화 > Mixed 
 
 ## 평행우주 넘나들기 - branch 
-### git branch 브랜치명
+#### git branch 브랜치명
 브랜치 생성
+소스트리: 브랜치 
 
-### git branch 
+#### git checkout 브랜치명
+해당 브랜치로 체크아웃 
+소스트리: 브랜치명 더블클릭 
+
+#### git branch 
 현재 브랜치 종류 확인
 
- 
-## 다른 우주에서 가져오기 
+## 다른 우주에서 가져오기 - Merge          
+#### git merge 변화를 가져 올 브랜치명            
+주의 : 병합할 branch 로 checkout 한 상태여야함.           
+ex)              
+git checkout master           
+git merge my-idea                  
+소스트리: 브랜치 우클릭 > 현재 브랜치로 병합 
 
 ## 다른 우주에서 가져오기 - Rebase 
+한줄로 병합 
+git rebase 브랜치명 
+소스트리: 브랜치 우클릭 > 현재 브랜치로 재배치  
 
+## 브랜치 삭제 
+git branch -D 브랜치명 
+소스트리: 브랜치 우클릭 > 삭제 
 
+## 충돌 
+충돌된 소스 중 남길 부분만 제외하고 삭제 > 저장 > git add > git commit > :wq 
 
 ===========
 
