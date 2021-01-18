@@ -9,7 +9,7 @@ Git 기본 명령어에 대한 안내
 로컬 저장소 만들기 
 
 ## git config --global user.emil "GitHub의 계정 정보 email"
-git config --global user.name "jhyounyaho"
+## git config --global user.name "jhyounyaho"
 GitHub 계정 정보 등록 
 
 ## git add REAME.txt 
