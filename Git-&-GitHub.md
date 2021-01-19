@@ -71,6 +71,9 @@ commit 5c9efddee027b564cef910cee1a4e3f712c0c4aa (HEAD -> master)                
 #### git checkout -b 브랜치명
 브랜치 생성 및 바로 체크아웃 된 
 
+#### git checkout -f 브랜치명
+브랜치 생성 및 바로 체크아웃 된 
+
 #### git checkout -b 브랜치명 원격브랜치명(origin/브랜치명)
 원격 저장소 브랜치를 로컬 저장소 브랜치에 추가함 
 소스트리: 브랜치명 우클릭 > 삭제 
