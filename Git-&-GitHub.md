@@ -63,7 +63,21 @@ commit 5c9efddee027b564cef910cee1a4e3f712c0c4aa (HEAD -> master)                
 소스트리: 브랜치명 더블클릭 
 
 #### git branch 
-현재 브랜치 종류 확인
+현재 로컬 저장소 브랜치 종류 확인
+
+#### git branch -a 
+현재 로컬, 원격 저장소 브랜치 종류 확인 
+
+#### git checkout -b 브랜치명
+브랜치 생성 및 바로 체크아웃 된 
+
+#### git checkout -b 브랜치명 원격브랜치명(origin/브랜치명)
+원격 저장소 브랜치를 로컬 저장소 브랜치에 추가함 
+소스트리: 브랜치명 우클릭 > 삭제 
+
+#### git push -D 원격명 브랜치명
+브랜치 삭제 
+ex) git push -D origin cat 
 
 ## 다른 우주에서 가져오기 - Merge          
 #### git merge 변화를 가져 올 브랜치명            
@@ -107,8 +121,13 @@ git checkout  -
 clone으로 다운 받아야 log 볼 수 있다. 
 . 은 현재 디렉토리에 클론 받겠다는 의미 
 
+## git fetch
+원격저장소와 맞추는 명령어
+소스트리: 패치
+
 ## git pull origin master
 풀: 원격저장소에 새로운 커밋이 있다면 그걸 내 로컬저장소에 받아오라는 명령어 
+소스트리: Pull 
 
 ## GitHub 저장소 만들기
 #### git remote 
