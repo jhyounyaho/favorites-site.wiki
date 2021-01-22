@@ -150,4 +150,5 @@ ex) package, 보안(pwd)
 
 ## git show <커밋번호>
 
- 
+## git cherry-pick <커밋번호>
+커밋추가 
