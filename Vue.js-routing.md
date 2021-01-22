@@ -1,4 +1,6 @@
 ## routing 
+#### Vue.js Router 공식문서 
+https://router.vuejs.org/kr/
 
 ### 라우팅과 중첩라우팅 방법  
 ```
@@ -30,3 +32,5 @@ const router = new VueRouter({
 
 export default router
 ```
+#### 중첩된 라우트 
+https://router.vuejs.org/kr/guide/essentials/nested-routes.html
