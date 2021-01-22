@@ -148,5 +148,6 @@ ex) package, 보안(pwd)
 
 
 
+## git show <커밋번호>
 
  
