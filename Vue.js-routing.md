@@ -10,18 +10,21 @@ import Board from '../components/Board.vue'
 import Card from '../components/Card.vue'
 import NotFound from '../components/NotFound.vue'
 
-_// Vue에서 VueRouter 사용한다고 선언 _
+// Vue에서 VueRouter 사용한다고 선언 
 Vue.use(VueRouter)
 
 const router = new VueRouter({
   mode: 'history',
   routes: [
-    { path: '/', component: Home },
+    { path: '/', component: Home }, // root 
     { path: '/login', component: Login },
-    { path: '/b/:bid', component: Board, **children: [**
-      **{ path: 'c/:cid', component: Card }  _// 중첩 라우팅 **_
-    **]** },
-    { path: '*', component: NotFound }
+    { path: '/b/:bid', component: Board, 
+       // 중첩 라우팅
+       children: [
+          { path: 'c/:cid', component: Card },  
+       ]
+    },
+    { path: '*', component: NotFound } // else 
   ]
 })
 
