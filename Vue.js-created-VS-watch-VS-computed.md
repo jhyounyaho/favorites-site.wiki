@@ -12,3 +12,5 @@ https://ui.toast.com/weekly-pick/ko_20190307
 computed 로 구현 가능한 것이라면 watch 가 아니라 computed로 구현하는 것이 좋은 편이다. 
 
 ## created 
+
+## updated 
