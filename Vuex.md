@@ -80,3 +80,19 @@ export default store
   }
 </script>
 ```
+#### 2.
+```
+<script>
+import {mapActions} from 'vuex
+export default {
+  methods: {
+    ...mapActions([
+      'ADD_BOARD',
+    ]),
+    addBoard() {
+      this.ADD_BOARD({title: this.input})
+    }
+  }
+}
+</script>
+```
