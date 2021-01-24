@@ -50,7 +50,11 @@ export default store
   methods: {
     ...mapMutations([
       'SET_IS_ADD_BOARD',
-    ])
+    ]),
+    addBoard() {
+      this.SET_IS_ADD_BOARD(false)
+      this.$emit('submit', this.input)
+    }
   }
 </script>
 ```
