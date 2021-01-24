@@ -41,11 +41,14 @@ export default store
   <a class="new-board-btn" href="" @click.prevent="addBoard">use helper</a>
 </template>
 <script>
+export default {
   methods: {
     addBoard() {
       this.$store.commit('이름', 값)
       this.$store.commit('이름', {a: 1, b: 2})
     }
+  }
+}
 </script>
 ``` 
 #### 2. mapMutations 사용 
@@ -54,6 +57,7 @@ export default store
   <a class="new-board-btn" href="" @click.prevent="SET_IS_ADD_BOARD(true)">use helper</a>
 </template>
 <script>
+export default {
   methods: {
     ...mapMutations([
       'SET_IS_ADD_BOARD',
@@ -63,6 +67,7 @@ export default store
       this.$emit('submit', this.input)
     }
   }
+}
 </script>
 ```
 
@@ -72,15 +77,17 @@ export default store
 #### 1. this.$store.dispatch 사용 
 ```
 <script>
+export default {
   methods: {
     addBoard() {
       this.$emit('submit')
       this.$store.dispatch('ADD_BOARD', {title: this.input})
     }
   }
+}
 </script>
 ```
-#### 2.
+#### 2. mapActions 사용 
 ```
 <script>
 import {mapActions} from 'vuex
