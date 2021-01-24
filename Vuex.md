@@ -2,11 +2,19 @@
 https://vuex.vuejs.org/kr/        
 - Vuex는 Vue.js 애플리케이션에 대한 상태 관리 패턴 + 라이브러리     
 - 어플리케이션 : 저장소 = 1 : 1     
+- 무수히 많은 컴포넌트의 데이터를 관리하기 위한 상태 관리 패턴이자 라이브러리 React의 Flux 패턴에서 기인함.
+
+## Vuex로 해결할 수 있는 문제
+- MVC 패턴에서 발생하는 구조적 오류
+- 컴포넌트 간 데이터 전달 명시
+- 여러 개의 컴포넌트에서 같은 데이터를 업데이트 할 때 동기화 문제
 
 ## Vuex 설치 
 npm install vuex --save                       
 
 ## store/index.js 
+store 모듈화 
+```
 import Vue from 'vue'
 import Vuex from 'vuex'
 import state from './state.js'
@@ -42,6 +50,7 @@ export const board = {
 ```
 
 ## 상태(State)
+- 여러 컴포넌트에 공유되는 데이터 data
 #### store/state.js
 ```
 const state = {
@@ -76,7 +85,8 @@ export default {
 </script>
 
 ## Getters
-저장소의 계산된 속성 
+- 연산된 state 값을 접근하는 속성 computed
+
 #### store/getters.js
 ```
 const getters = {
@@ -106,6 +116,7 @@ export default {
 ```
 
 ## 변이(Mutaion)
+- state 값을 변경하는 이벤트 로직 / 메서드 methods
 - 변이는 무조건 **동기적**이어야 한다.
 - 실제로 상태를 변경하는 **유일한 방법**
 - 첫번째 인자값 상태(state)
@@ -174,6 +185,7 @@ export default {
 ```
 
 ## 액션(Action)
+- 비동기 처리 로직을 선언하는 메서드 async methods
 - 변이(Mutaion)와 유사하다. 
 - **비동기적인 코드** 작성 할 수 있다. 
 - ```store.dispatch```가 Promise를 반환한다.
