@@ -1,6 +1,8 @@
 # Vuex
-https://vuex.vuejs.org/kr/
-npm install vuex --save
+https://vuex.vuejs.org/kr/                  
+
+## Vuex 설치 
+npm install vuex --save                       
 
 ## Store/index.js 
 ```
