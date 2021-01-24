@@ -83,6 +83,7 @@ export default {
   }
 }
 </script>
+```
 
 ## Getters
 - 연산된 state 값을 접근하는 속성 computed
@@ -121,8 +122,8 @@ export default {
 - 실제로 상태를 변경하는 **유일한 방법**
 - 첫번째 인자값 상태(state)
 - 두번째 인자값 전달값 (2개 이상일 경우 {a: 'a', b: 'b'} 형태) 
-#### store/mutations.js
 
+#### store/mutations.js
 ```
 import { setAuthInHeader } from '../api'
 
@@ -148,6 +149,7 @@ const mutations = {
 
 export default mutations
 ```
+
 #### 1. this.$store.commit 사용 
 ```
 <template>
@@ -164,6 +166,7 @@ export default {
 }
 </script>
 ``` 
+
 #### 2. mapMutations 사용 
 ```
 <template>
@@ -226,6 +229,7 @@ export default {
 }
 </script>
 ```
+
 #### 2. mapActions 사용 
 컴포넌트 메소드를 store.dispatch 호출에 매핑 
 ```
