@@ -28,6 +28,7 @@ export default store
 ## 상태(State)
 
 ## 변이(Mutaion)
+- 변이는 무조건 동기적이어야 한다.
 #### 1. Mutations 사용 
 ```
 <template>
@@ -60,3 +61,5 @@ export default store
 ```
 
 ## 액션(Action)
+- 변이(Mutaion)와 유사하다. 
+- 비동기적인 코드 작성 할 수 있다. 
