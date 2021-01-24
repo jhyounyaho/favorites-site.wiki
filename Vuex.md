@@ -4,7 +4,7 @@ https://vuex.vuejs.org/kr/
 ## Vuex 설치 
 npm install vuex --save                       
 
-## Store/index.js 
+## store/index.js 
 ```
 import Vue from 'vue'
 import Vuex from 'vuex'
@@ -29,6 +29,18 @@ const store = new Vuex.Store({
 })
 
 export default store
+```
+
+## api/index.js 
+```
+export const board = {
+  fetch() {
+    return request('get', '/boards')
+  },
+  create(title) {
+    return request('post', '/boards', {title})
+  }
+}
 ```
 
 ## 상태(State)
