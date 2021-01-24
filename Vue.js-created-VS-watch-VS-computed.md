@@ -14,3 +14,5 @@ computed 로 구현 가능한 것이라면 watch 가 아니라 computed로 구�
 ## created 
 
 ## updated 
+
+## mounted  
