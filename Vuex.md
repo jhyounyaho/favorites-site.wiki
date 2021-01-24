@@ -8,6 +8,7 @@ npm install vuex --save
 ```
 import Vue from 'vue'
 import Vuex from 'vuex'
+import * as api from '../api'
 
 Vue.use(Vuex)
 
@@ -16,10 +17,15 @@ const store = new Vuex.Store({
     isAddBoard: false
   },
   mutations: {
-    SET_IS_ADD_BOARD(state, toggle) {
+    SET_IS_ADD_BOARD (state, toggle) {
       state.isAddBoard = toggle
     }
-  } 
+  },
+  actions: {
+    ADD_BOARD(_, {title}) {
+      return api.board.create(title)
+    }
+  }  
 })
 
 export default store
@@ -29,7 +35,7 @@ export default store
 
 ## 변이(Mutaion)
 - 변이는 무조건 동기적이어야 한다.
-#### 1. Mutations 사용 
+#### 1. this.$store.commit 사용 
 ```
 <template>
   <a class="new-board-btn" href="" @click.prevent="addBoard">use helper</a>
@@ -63,3 +69,14 @@ export default store
 ## 액션(Action)
 - 변이(Mutaion)와 유사하다. 
 - 비동기적인 코드 작성 할 수 있다. 
+#### 1. this.$store.dispatch 사용 
+```
+<script>
+  methods: {
+    addBoard() {
+      this.$emit('submit')
+      this.$store.dispatch('ADD_BOARD', {title: this.input})
+    }
+  }
+</script>
+```
