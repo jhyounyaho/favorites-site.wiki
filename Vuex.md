@@ -3,6 +3,7 @@ https://vuex.vuejs.org/kr/
 - Vuex는 Vue.js 애플리케이션에 대한 상태 관리 패턴 + 라이브러리     
 - 어플리케이션 : 저장소 = 1 : 1     
 - 무수히 많은 컴포넌트의 데이터를 관리하기 위한 상태 관리 패턴이자 라이브러리 React의 Flux 패턴에서 기인함.
+![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5fa39.png)
 
 ## Vuex로 해결할 수 있는 문제
 - MVC 패턴에서 발생하는 구조적 오류
