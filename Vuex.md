@@ -9,7 +9,13 @@ https://vuex.vuejs.org/kr/
 - MVC 패턴에서 발생하는 구조적 오류
 - 컴포넌트 간 데이터 전달 명시
 - 여러 개의 컴포넌트에서 같은 데이터를 업데이트 할 때 동기화 문제
-
+          
+## Vuex 기술 요소
+- state: 여러 컴포넌트에 공유되는 데이터 data       
+- getters: 연산된 state 값을 접근하는 속성 computed     
+- mutations: state 값을 변경하는 이벤트 로직 / 메서드 methods        
+- actions: 비동기 처리 로직을 선언하는 메서드 async methods         
+                             
 ## Vuex 설치 
 npm install vuex --save                       
 
