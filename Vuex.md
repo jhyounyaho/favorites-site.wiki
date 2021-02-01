@@ -285,20 +285,6 @@ export default {
 }
 </script>
 ```
-*** 
-# 참고
-### Vue.js 공홈
-https://vuex.vuejs.org/kr/             
-
-### 캡틴판교 Vuex 시작하기 1 - Vuex와 State
-https://joshua1988.github.io/web-development/vuejs/vuex-start/           
-         
-### 캡틴판교 Vuex 시작하기 2 - Getters 와 Mutations
-https://joshua1988.github.io/web-development/vuejs/vuex-getters-mutations/          
-
-### 캡틴판교 액션 
-https://vuex.vuejs.org/kr/guide/actions.html        
-         
 ***
 # Q&A
 ### 아래와 같은 로직은 mutaions vs actions 중 어디에 선언되어야 할까?                  
@@ -316,4 +302,18 @@ https://vuex.vuejs.org/kr/guide/actions.html
     },
 ```
 => mutations은 state를 변경해주는 로직을 선언해야하는 곳이다.                
-따라서, 함수명을 GET 이 아닌 SET으로 네이밍 되었어야 했다. 수정해서 반영 예정                         
+따라서, 함수명을 GET 이 아닌 SET으로 네이밍 되었어야 했다. 수정해서 반영 예정       
+*** 
+# 참고
+### Vue.js 공홈
+https://vuex.vuejs.org/kr/             
+
+### 캡틴판교 Vuex 시작하기 1 - Vuex와 State
+https://joshua1988.github.io/web-development/vuejs/vuex-start/           
+         
+### 캡틴판교 Vuex 시작하기 2 - Getters 와 Mutations
+https://joshua1988.github.io/web-development/vuejs/vuex-getters-mutations/          
+
+### 캡틴판교 액션 
+https://vuex.vuejs.org/kr/guide/actions.html        
+                           
