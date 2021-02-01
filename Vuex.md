@@ -14,6 +14,14 @@
 - mutations: state 값을 변경하는 이벤트 로직 / 메서드 methods        
 - actions: 비동기 처리 로직을 선언하는 메서드 async methods         
        
+## Getters VS Mutations
+- Getters: computed에 등록         
+- Mutations: methods에 등록, 인자를 받아 Vuex에 넘겨줄 수 있다.          
+        
+## Mutations VS Actions 
+- Mutations: 동기적 로직 정의                
+- Actions: 비동기적 로직 정의        
+               
 ## Vuex 구조
 Vue Component -> 비동기 로직(Actions) -> 동기 로직(Mutations) -> 상태(State)                          
 ![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5fa39.png)
@@ -146,14 +154,14 @@ export default {
 
 ## 변이(Mutaions)
 - state 값을 변경하는 **유일한 방법** 이벤트 로직 / 메서드 methods
-- 변이는 무조건 **동기적**이어야 한다.
+- 변이는 무조건 **동기적**이어야 한다. **Mutations의 성격상 안에 정의한 로직들이 순차적으로 일어나야 각 컴포넌ㅌ의 반영 여부를 제대로 추적할 수가 있기 때문이다.** 
 - 첫번째 인자값 상태(state)
 - 두번째 인자값(payload) 전달값 (2개 이상일 경우 {a: 'a', b: 'b'} 형태) 
 
 #### state는 왜 직접 변경하지 않고 mutations로 변경할까?
 - 여러 개의 컴포넌트에서 state 값을 변경하는 경우 **특정 시점에 어떤 컴포넌트에서 해당 state를 접근하여 변경했는지 추적하기 어렵다.** 따라서, mutations를 통해 state 값을 변경해줘야한다.          
                        
-#### state 변경 잘못된 예시                       
+#### state 변경 잘못된 안티패턴                        
 ```
 methods: {
   this.$store.state.isAddBoard = !this.$store.state.isAddBoard
