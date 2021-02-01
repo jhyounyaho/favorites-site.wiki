@@ -1,5 +1,4 @@
-# Vuex 란?
-https://vuex.vuejs.org/kr/        
+# Vuex 란?  
 - Vuex는 Vue.js 애플리케이션에 대한 상태 관리 패턴 + 라이브러리     
 - 어플리케이션 : 저장소 = 1 : 1     
 - 무수히 많은 컴포넌트의 데이터를 관리하기 위한 상태 관리 패턴이자 라이브러리 React의 Flux 패턴에서 기인함.
@@ -275,6 +274,16 @@ export default {
 }
 </script>
 ```
+*** 
+# 참고
+### Vue.js 공홈
+https://vuex.vuejs.org/kr/             
 
+### 캡틴판교 Vuex 시작하기 2 - Getters 와 Mutations
+https://joshua1988.github.io/web-development/vuejs/vuex-getters-mutations/          
+
+### 캡틴판교 액션 
+https://vuex.vuejs.org/kr/guide/actions.html        
+         
 ***
 # Q&A
