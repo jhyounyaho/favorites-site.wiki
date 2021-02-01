@@ -17,8 +17,16 @@ https://vuex.vuejs.org/kr/
        
 ## Vuex 구조
 Vue Component -> 비동기 로직(Actions) -> 동기 로직(Mutations) -> 상태(State)                          
-![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5fa39.png)
-       
+![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5f
+a39.png)
+
+## Helper 
+Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법
+- state -> mapState                
+- getters -> mapGetters
+- mutations -> mapMutations
+- actions -> mapActions
+
 ## Vuex 설치 
 npm install vuex --save                       
 
@@ -84,6 +92,7 @@ export default state;
 ```
 
 #### 2. mapState 헬퍼 접근     
+- Vuex에 선언한 state 속성을 뷰 컴포넌트에 더 쉽게 연결해주는 헬퍼           
 store/state.js 에 저장된 state 사용
 ```
 <script>
@@ -119,7 +128,8 @@ export default getters
 {{ this.$store.getters.isAuth }}
 ```
 
-#### mapGetters 헬퍼 접근 
+#### mapGetters 헬퍼 접근         
+- Vuex에 선언한 getters 속성을 뷰 컴포넌트에 더 쉽게 연결해주는 헬퍼        
 ```
 <script>
 import {mapGetters} from 'vuex'
@@ -142,7 +152,7 @@ export default {
 #### state는 왜 직접 변경하지 않고 mutations로 변경할까?
 - 여러 개의 컴포넌트에서 state 값을 변경하는 경우 **특정 시점에 어떤 컴포넌트에서 해당 state를 접근하여 변경했는지 추적하기 어렵다.** 따라서, mutations를 통해 state 값을 변경해줘야한다.          
                        
-잘못된 예시                       
+#### state 변경 잘못된 예시                       
 ```
 methods: {
   this.$store.state.isAddBoard = !this.$store.state.isAddBoard
@@ -180,7 +190,8 @@ export default {
 </script>
 ``` 
 
-#### 2. mapMutations 사용 
+#### 2. mapMutations 사용        
+- Vuex에 선언한 mutations 속성을 뷰 컴포넌트에 더 쉽게 연결해주는 헬퍼   
 ```
 <template>
   <a class="new-board-btn" href="" @click.prevent="SET_IS_ADD_BOARD(true)">use helper</a>
@@ -208,14 +219,20 @@ export default {
 - 변이(Mutaions)와 유사하다.
 - 데이터 요청, Promise, ES6 async와 같은 **비동기 처리**는 모두 actions에 선언 
 - ```store.dispatch```가 Promise를 반환한다.
- 
+
+#### 비동기 처리 로직은 왜 actiosns에 선언해야 할까?
+- 언제 어느 컴포넌트에서 해당 state를 호출하고, 변경했는지 확인하기가 어렵다. 
+- 여러개의 컴포넌트에서 mutaions를 시간 차를 두고 state를 변경하는 경우, state 값의 변화를 추적하기 어렵기 때문에 mutations 속성에는 동기 처리 로직만 넣어야 한다.
+![actions](https://user-images.githubusercontent.com/42309919/106404022-942ea180-6474-11eb-8a39-5f24562e8ea8.PNG)
+
 #### store/actions.js
 ```
-import * as api from '../api'
+import { board } from '../api'
 
 const actions = {
-  ADD_BOARD (_, {title}) {
-    return api.board.create(title)
+  ADD_BOARD (_, title) {
+    return board.create(title)
+      .then(({item}) => item.id)
   },
 }
 
@@ -237,7 +254,8 @@ export default {
 </script>
 ```
 
-#### 2. mapActions 사용 
+#### 2. mapActions 사용        
+- Vuex에 선언한 actions 속성을 뷰 컴포넌트에 더 쉽게 연결해주는 헬퍼      
 컴포넌트 메소드를 store.dispatch 호출에 매핑 
 ```
 <script>
