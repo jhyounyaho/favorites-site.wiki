@@ -301,9 +301,10 @@ https://vuex.vuejs.org/kr/guide/actions.html
          
 ***
 # Q&A
-### 아래와 같은 로직은 mutaions vs actions 중 어디에 선언되어야 할까? 
-비동기인가? => actions
-동기인가? => mutations
+### 아래와 같은 로직은 mutaions vs actions 중 어디에 선언되어야 할까?                  
+로직 === 비동기                          
+? actions                       
+: mutations                           
 ```
     // GET 스크랩 포켓몬 리스트
     GET_SCRAP_POKE_LIST(state, { offset, limit }) {
