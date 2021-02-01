@@ -221,6 +221,7 @@ export default {
 - 변이(Mutaions)와 유사하다.
 - 데이터 요청, Promise, ES6 async와 같은 **비동기 처리**는 모두 actions에 선언 
 - ```store.dispatch```가 Promise를 반환한다.
+- state를 변경하지 않고, mutations의 함수를 호출한다.
 
 #### 비동기 처리 로직은 왜 actiosns에 선언해야 할까?
 - 언제 어느 컴포넌트에서 해당 state를 호출하고, 변경했는지 확인하기가 어렵다. 
