@@ -301,3 +301,17 @@ https://vuex.vuejs.org/kr/guide/actions.html
          
 ***
 # Q&A
+### 아래와 같은 로직은 mutaions vs actions 중 어디에 선언되어야 할까? 
+비동기인가? => actions
+동기인가? => mutations
+```
+    // GET 스크랩 포켓몬 리스트
+    GET_SCRAP_POKE_LIST(state, { offset, limit }) {
+        const scrapList = localStorage.scraplist ? JSON.parse(localStorage.scraplist) : [];
+        const sliceScrapList = scrapList.slice(offset, offset + limit)
+        if (sliceScrapList.length > 0) {
+            state.list = [...state.list, ...sliceScrapList];
+        }
+    },
+```
+=> 함수명을 GET 이 아닌 SET으로 네이밍 되었어야 했다. 수정해서 반영 예정 
