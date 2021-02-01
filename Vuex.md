@@ -315,4 +315,5 @@ https://vuex.vuejs.org/kr/guide/actions.html
         }
     },
 ```
-=> 함수명을 GET 이 아닌 SET으로 네이밍 되었어야 했다. 수정해서 반영 예정 
+=> mutations은 state를 변경해주는 로직을 선언해야하는 곳이다.                
+따라서, 함수명을 GET 이 아닌 SET으로 네이밍 되었어야 했다. 수정해서 반영 예정                         
