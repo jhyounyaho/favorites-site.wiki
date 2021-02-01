@@ -21,7 +21,10 @@
 ## Mutations VS Actions 
 - Mutations: 동기적 로직 정의                
 - Actions: 비동기적 로직 정의        
-               
+
+## 왜 처리 로직의 성격에 따라 Mutations와 Actions 로 나눠 등록해야 할까?
+Mutations의 역할 자체가 State 관리에 주안점을 두고 있다. 상태관리 자체가 한 데이터에 대해 여러 개의 컴포넌트가 관여하는 것을 효율적으로 관리하기 위함이다. Mutations에 비동기 처리 로직들이 포함되면 같은 값에 대해 여러 개의 컴포넌트에서 변경을 요청했을때, 그 변경 순서 파악이 어렵기 때문이다.      
+                  
 ## Vuex 구조
 Vue Component -> 비동기 로직(Actions) -> 동기 로직(Mutations) -> 상태(State)                          
 ![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5fa39.png)
@@ -226,7 +229,7 @@ export default {
 ## 액션(actions)
 - **비동기 처리 로직**을 선언하는 메서드 
 - 변이(Mutaions)와 유사하다.
-- 데이터 요청, Promise, ES6 async와 같은 **비동기 처리**는 모두 actions에 선언 
+- Promise, ES6 async, setTimeout(), 서버와의 http 통신 처리같이 결과를 받아올 타이밍이 예측되지 않는 **비동기 처리**는 모두 actions에 선언 
 - ```store.dispatch```가 Promise를 반환한다.
 - state를 변경하지 않고, mutations의 함수를 호출한다.
 
@@ -287,6 +290,9 @@ export default {
 ### Vue.js 공홈
 https://vuex.vuejs.org/kr/             
 
+### 캡틴판교 Vuex 시작하기 1 - Vuex와 State
+https://joshua1988.github.io/web-development/vuejs/vuex-start/           
+         
 ### 캡틴판교 Vuex 시작하기 2 - Getters 와 Mutations
 https://joshua1988.github.io/web-development/vuejs/vuex-getters-mutations/          
 
