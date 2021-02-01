@@ -17,8 +17,7 @@ https://vuex.vuejs.org/kr/
        
 ## Vuex 구조
 Vue Component -> 비동기 로직(Actions) -> 동기 로직(Mutations) -> 상태(State)                          
-![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5f
-a39.png)
+![vuex](https://user-images.githubusercontent.com/42309919/106402866-09977380-646f-11eb-8f02-bdb718d5fa39.png)
 
 ## Helper 
 Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법
