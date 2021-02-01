@@ -30,6 +30,9 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법
 ## Vuex 설치 
 npm install vuex --save                       
 
+***
+# 예시코드와 함께 Vuex 알아보기            
+                                               
 ## store/index.js 
 store 모듈화 
 ```
