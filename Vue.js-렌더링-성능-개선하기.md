@@ -64,11 +64,20 @@ Vue.component('my-component', {
 #### v-for에서 key를 사용해야 하는 이유
 Vue에서 개별 DOM 노드들을 추적하고 기존 엘리먼트를 재사용, 재정렬하기 위해서 v-for의 각 항목들에 고유한 key 속성을 제공해야 한다. key에 대한 이상적인 값은 각 항목을 식별할 수 있는 고유한 ID 이다.
 
-#### 이미지 지연 로딩(Lazy Loading)
-웹사이트에서 비동기적으로 이미지를 로딩하는 것을 의미한다. 만약 사용자가 스크롤을 페이지 하단까지 하지 않는다면, 이미지들은 페이지 하단에 배치된 이미지가 로드 되지 않는다.
-
 #### 코드 분할(Code Splitting)
 코드를 분할하여 사용자가 원하는 시점에 파일을 로딩하여 애플리케이션 초기 로딩 속도를 개선하는 방법이다. Vue는 컴포넌트 정의를 비동기 방식으로 처리할 수 있는 방법을 제공한다.
+
+### 3. Request 를 줄이자
+
+#### 이미지 지연 로딩(Lazy Loading)
+웹사이트에서 비동기적으로 이미지를 로딩하는 것을 의미한다. 만약 사용자가 스크롤을 페이지 하단까지 하지 않는다면, 이미지들은 페이지 하단에 배치된 이미지가 로드 되지 않는다.       
+
+#### 이미지 스프라이트 기법(Image Sprite)
+여러 이미지 파일을 일일히 불러오는 것이 아니라, 한 이미지 파일로 통합한 후 Background-Position을 이용하여 사용자에게 실제로 보여지는 위치를 다르게 하는 방법
+![imageSprite](https://user-images.githubusercontent.com/42309919/106552592-f661d200-655a-11eb-8fca-e54fbc05aca0.PNG)
+
+#### Webpack
+사용자가 웹을 이용 할 때 화면이 바로 보이지 않고 로딩이 3-5초 이상 걸리면 떠나버리는 경우가 많다. 웹팩 모듈 번들러를 사용하면, 종속성(dependency)이 있는 여러개의 모듈들을 하나의 파일로 묶어준다. 이로인해 http 요청 횟수가 기존보다 줄어들게 되어 오버헤드가 상당히 감소하는 효과를 얻는다.
 
 *** 
 ## 참고
@@ -82,3 +91,5 @@ https://velog.io/@kyusung/vue-rendering-optimization
 https://curious-notes.netlify.app/posts/vue-optimization       
 #### Vue 번들 크기 줄이기
 https://velog.io/@kyusung/reduce-vue-bundle-size
+#### Lazy Loading & Image Sprite
+https://pewww.tistory.com/10
