@@ -14,6 +14,53 @@ new Vue({
 }).$mount('#app')
 ```
 
+### src/router/index.js
+```
+import Vue from 'vue'
+import VueRouter from 'vue-router'
+import Home from '../components/Home'
+import Login from '../components/Login'
+import Board from '../components/Board'
+import Card from '../components/Card'
+import NotFound from '../components/NotFound'
+import store from '../store'
+
+Vue.use(VueRouter)
+
+// 로그인같은 인증되
+const requireAuth = () => (from, to, next) => {
+  !!store.state.accessToken ? 
+    next() :
+    next(`/login?returnPath=${encodeURIComponent(from.path)}`)
+}
+
+export default new VueRouter({
+  routes: [{
+    path: '/', 
+    component: Home, 
+    beforeEnter: requireAuth() 
+  }, { 
+    path: '/login', 
+    component: Login 
+  }, { 
+    path: '/board/:id', 
+    component: Board, 
+    beforeEnter: requireAuth(),
+    children: [
+      { 
+        path: 'card/:cid', 
+        component: Card 
+      }
+    ]  
+  }, { 
+    path: '*', 
+    component: NotFound 
+  }]
+})
+```
+
+
+
 ### 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
