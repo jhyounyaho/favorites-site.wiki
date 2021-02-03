@@ -70,6 +70,8 @@ export default new VueRouter({
     beforeEnter: requireAuth(),
     children: [
       { 
+        // /board/:id/card/:cid 와 일치 할 때 
+        // Card은 Board의 <router-view> 내에 렌더링 된다. 
         path: 'card/:cid', 
         component: Card 
       }
