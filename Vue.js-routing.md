@@ -34,3 +34,12 @@ export default router
 ```
 #### 중첩된 라우트 
 https://router.vuejs.org/kr/guide/essentials/nested-routes.html
+
+
+
+
+![routing_b1](https://user-images.githubusercontent.com/42309919/106820491-c2072680-66be-11eb-896b-0223761af067.PNG)
+![routing_b2](https://user-images.githubusercontent.com/42309919/106820492-c29fbd00-66be-11eb-8a7f-3ab2914400ae.PNG)
+![routing_b2c3](https://user-images.githubusercontent.com/42309919/106820493-c3385380-66be-11eb-8dc5-c6314ec510c4.PNG)
+![routing_b2c1](https://user-images.githubusercontent.com/42309919/106820495-c3385380-66be-11eb-956d-f82e7df919bc.PNG)
+![routing_b2c5](https://user-images.githubusercontent.com/42309919/106820497-c3d0ea00-66be-11eb-91c8-a86e6fe29d47.PNG)
