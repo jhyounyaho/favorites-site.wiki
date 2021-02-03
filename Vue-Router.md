@@ -115,12 +115,14 @@ export default new VueRouter({
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
 ## 다른 url로 이동
+#### router.push()
 ```
 // string
 this.$router.push(`/b/${id}`)
 // object
 this.$router.push({path: 'home'})
-```                             
+```              
+#### router.go()                         
 ```
 // 한 단계 앞으로 간다. history.foward() 와 같다.
 this.$router.go(1)
