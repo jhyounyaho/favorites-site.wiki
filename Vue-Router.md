@@ -115,7 +115,7 @@ export default new VueRouter({
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
 ## 다른 url로 이동     
-#### <router-link>
+#### router-link 
 ```
 <router-link :to="`/board/${board.id}`">
   <div class="board-item-title">{{board.title}}</div>
