@@ -30,7 +30,7 @@ import store from '../store'
 
 Vue.use(VueRouter)
 
-// 로그인같은 인증되
+// 로그인같은 인증이 확인되고 해당 페이지에 넘어가야 할 경우 beforeEnter에 인증 로직을 넣어준다. 
 const requireAuth = () => (from, to, next) => {
   !!store.state.accessToken ? 
     next() :
@@ -49,6 +49,7 @@ export default new VueRouter({
     path: '/board/:id', 
     component: Board, 
     beforeEnter: requireAuth(),
+    // 중첩 라우팅은 children을 사용한다. 
     children: [
       { 
         // /board/:id/card/:cid 와 일치 할 때 
