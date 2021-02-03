@@ -114,9 +114,19 @@ export default new VueRouter({
 ### 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
-## 페이지 이동 
-```this.$router.go(-1)```            
-```this.$router.push(`/b/${id}`)```                     
+## 다른 url로 이동
+```
+// string
+this.$router.push(`/b/${id}`)
+// object
+this.$router.push({path: 'home'})
+```                             
+```
+// 한 단계 앞으로 간다. history.foward() 와 같다.
+this.$router.go(1)
+// 한 단계 뒤로 간다. history.back() 와 같다.
+this.$router.go(-1)
+```                                           
 
 ```$router.query```          
 ```this.$route.query.returnPath```             
