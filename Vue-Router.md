@@ -81,16 +81,43 @@ export default new VueRouter({
 })
 ```
 
-
+### src/components/Home.vue
+```
+<template>
+  <div>
+    <div class="home-title">Personal Boards</div>
+    <div class="board-list">
+      <div class="board-item" v-for="(board, i) in boardList" :key="i" :data-bgcolor="board.bgColor">
+        <router-link :to="`/board/${board.id}`">
+          <div class="board-item-title">{{board.title}}</div>
+        </router-link>
+      </div>
+    </div>
+  </div>
+</template>
+```
+### src/components/CardItem.vue
+```
+<template>
+  <div class="card-item" :data-card-id="card.id" :data-card-pos="card.pos">
+    <router-link :to="`/board/${boardId}/card/${card.id}`">
+      <div>{{card.title}}</div>
+      <div class="card-item-meta" v-if="card.description">&equiv;</div>
+    </router-link>
+    <a class="delete-card-btn" href="" @click.prevent="onClickDelete">&times;</a>
+  </div>
+</template>
+```
 
 ### 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
 ## 페이지 이동 
 ```this.$router.go(-1)```            
-```this.$router.push(`/b/${id}`)```              
+```this.$router.push(`/b/${id}`)```                     
 
-```$router.query```
-```$router.hash```
-```this.bid = this.$route.params.bid```      
+```$router.query```          
+```this.$route.query.returnPath```             
+```$router.hash```           
+```this.bid = this.$route.params.bid```                  
 
