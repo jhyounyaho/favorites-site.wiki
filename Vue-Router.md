@@ -2,6 +2,8 @@
 ### NPM
 ```npm install vue-router```
 
+*** 
+# 예제로 보는 routing 
 ### src/main.js
 ```
 import Vue from 'vue';
