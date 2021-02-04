@@ -212,6 +212,7 @@ https://jsfiddle.net/posva/6du90epg/
 라우터를 기준으로 화면을 이동할 때 Nested Router를 이용해서 지정된 하위 컴포넌트를 표시할 수 있다. 물론 컴포넌트의 구조는 Parent - Child 구조여야 한다.
                          
 #### 사용방법 
+중첩된 라우트는 ```children``` 속성으로 하위 라우트를 정의할 수 있다.          
 ```
 const User = {
   template: `
