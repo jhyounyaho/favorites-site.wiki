@@ -146,41 +146,11 @@ this.$router.go(1)
 this.$router.go(-1)
 ```                                           
 
-## 이름을 가지는 라우트 예제   
-```this.$route.name```으로 현재 라우팅 이름을 알 수 있다. 
-```
-import Vue from 'vue'
-import VueRouter from 'vue-router'
-
-Vue.use(VueRouter)
-
-const Home = { template: '<div>This is Home</div>' }
-const Bar = { template: '<div>This is Bar {{ $route.params.id }}</div>' }
-
-const router = new VueRouter({
-  mode: 'history',
-  base: __dirname,
-  routes: [
-    { path: '/', name: 'home', component: Home },
-    { path: '/bar/:id', name: 'bar', component: Bar }
-  ]
-})
-
-new Vue({
-  router,
-  template: `
-    <div id="app">
-      <h1>Named Routes</h1>
-      <p>Current route name: {{ $route.name }}</p>
-      <ul>
-        <li><router-link :to="{ name: 'home' }">home</router-link></li>
-        <li><router-link :to="{ name: 'bar', params: { id: 123 }}">bar</router-link></li>
-      </ul>
-      <router-view class="view"></router-view>
-    </div>
-  `
-}).$mount('#app')
-```
+## 이름을 가지는 라우트  
+- ```this.$route.name```으로 현재 라우팅 name을 알 수 있다. 
+- 예를 들어, 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다. ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
+#### 예제 코드 
+https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 
 ```$router.query```          
 ```this.$route.query.returnPath```             
