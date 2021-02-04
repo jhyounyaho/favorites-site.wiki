@@ -220,7 +220,12 @@ https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
     appFooter: AppFooter
   }
 },
-```                            
+```    
+
+#### 결과화면 
+![namedviews](https://user-images.githubusercontent.com/42309919/106849755-a91a6780-66f6-11eb-9cbb-119762f696f1.PNG)                       
+
+                                       
 #### 예제코드 
 https://jsfiddle.net/posva/6du90epg/ 
 
