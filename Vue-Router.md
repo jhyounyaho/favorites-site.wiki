@@ -114,21 +114,31 @@ export default new VueRouter({
 ### 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
-## 다른 url로 이동     
-#### router-link 
-```
-<router-link :to="`/board/${board.id}`">
-  <div class="board-item-title">{{board.title}}</div>
-</router-link>
-```        
-#### router.push()
+## 프로그래밍 방식 네비게이션            
+#### router.push(location, onComplete?, onAbort?)
+- url 이동
+- 이 메소드는 새로운 url을 히스토리 스택에 넣기 때문에 뒤로가기 버튼 동작시 이전 url 이동 
+- ```<router-link :to="home">```을 클릭하면 ```router.push('home')```을 호출하는 것과 같다. 
+- onComplete 탐색이 성공적으로 완료되었을때 호출 
+- onAbort 탐색이 중단되었을때 호출 
 ```
 // string
 this.$router.push(`/b/${id}`)
 // object
-this.$router.push({path: 'home'})
-```              
-#### router.go()                         
+this.$router.push({path: 'home'})       
+// 쿼리와 함께 사용, 결과는 /register?plan=private 
+router.push({ path: 'register', query: { plan: 'private' }})
+```           
+                          
+#### router.replace(location)
+- url 이동
+- 단순히 현재 페이지를 전환하는 역할 
+- 현재 url을 대체하기 때문에 히스토리 스택 쌓이지 않음
+- ```<router-linkt :to="about" replcae>```을 클릭하면 ```this.$router.replace('about')```을 호출하는 것과 같다.       
+                                                 
+#### router.go(n)           
+- 숫자만큼 히스토리 스택에서 뒤로가기 or 앞으로 가기(양수: forward, 음수: backward)          
+- 해당 숫자의 url이 스택에 없으면 라우팅 실패     
 ```
 // 한 단계 앞으로 간다. history.foward() 와 같다.
 this.$router.go(1)
