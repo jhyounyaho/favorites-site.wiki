@@ -147,6 +147,7 @@ this.$router.go(-1)
 ```                                           
 
 ## 이름을 가지는 라우트  
+- 라우트에 name을 추가한다. ex) ```routes: [{ path: '/', name: 'home', component: Home }]``` 
 - ```this.$route.name```으로 현재 라우팅 name을 알 수 있다. 
 - 예를 들어, 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다. ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
 #### 예제 코드 
