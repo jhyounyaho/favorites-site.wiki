@@ -379,3 +379,5 @@ https://router.vuejs.org/kr/
 https://joshua1988.github.io/web-development/vuejs/vuejs-tutorial-for-beginner/
 #### vue router로 데이터 전달하기
 https://velog.io/@skyepodium/vue-router%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EB%8B%AC%ED%95%98%EA%B8%B0-eskrsmr3
+#### Vue-Router 살펴보기
+https://jeonghwan-kim.github.io/2018/04/07/vue-router.html
