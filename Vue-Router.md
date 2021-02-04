@@ -1,9 +1,84 @@
 ![router](https://user-images.githubusercontent.com/42309919/106829010-a3a92700-66ce-11eb-9a9b-b9be1ab65f09.PNG)
                                 
-# 설치
+## 설치
 ### NPM
 ```npm install vue-router```
 
+## 라우터 특성
+Vue 라우터는 기본적으로 ```'루트 URL'/#/'라우터 이름'```의 구조로 되어 있다.
+```example.com/#/user```
+여기서 ‘#’ 값을 제외하고 싶으면 아래와 같이 ```mode``` 속성을 추가한다.
+```
+new VueRouter({
+  mode: "history"
+});
+```
+                               
+## 매칭 우선순위
+동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
+
+## 프로그래밍 방식 네비게이션 (Programmatic Navigation)            
+#### router.push(location, onComplete?, onAbort?)
+- url 이동
+- 이 메소드는 새로운 url을 히스토리 스택에 넣기 때문에 뒤로가기 버튼 동작시 이전 url 이동 
+- ```<router-link :to="home">```을 클릭하면 ```router.push('home')```을 호출하는 것과 같다. 
+- onComplete 탐색이 성공적으로 완료되었을때 호출 
+- onAbort 탐색이 중단되었을때 호출 
+```
+// string
+this.$router.push(`/b/${id}`)
+// object
+this.$router.push({path: 'home'})       
+// 쿼리와 함께 사용, 결과는 /register?plan=private 
+router.push({ path: 'register', query: { plan: 'private' }})
+```           
+                          
+#### router.replace(location)
+- url 이동
+- 단순히 현재 페이지를 전환하는 역할 
+- 현재 url을 대체하기 때문에 히스토리 스택 쌓이지 않음
+- ```<router-linkt :to="about" replcae>```을 클릭하면 ```this.$router.replace('about')```을 호출하는 것과 같다.       
+                                                 
+#### router.go(n)           
+- 숫자만큼 히스토리 스택에서 뒤로가기 or 앞으로 가기(양수: forward, 음수: backward)          
+- 해당 숫자의 url이 스택에 없으면 라우팅 실패     
+```
+// 한 단계 앞으로 간다. history.foward() 와 같다.
+this.$router.go(1)
+// 한 단계 뒤로 간다. history.back() 와 같다.
+this.$router.go(-1)
+```                                           
+
+## 이름을 가지는 라우트 (Named Routes)  
+#### 왜 이름을 가지는 라우트를 사용할까?
+때로는 라우트에 연결하거나 탐색을 수핼 할 때 이름이 있는 라우트를 사용하는것 편리하다.               
+예를 들어 이름을 가지는 라우트를 사용할 경우 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다.                                  
+ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
+
+#### 사용 방법 
+- 라우트에 name을 추가 ex) ```routes: [{ path: '/', name: 'home', component: Home }]``` 
+- 이름을 가진 라우트에 링크 ex) ```<router-link :to="{ name: 'home' }">home</router-link>``` 
+- ```this.$route.name```으로 현재 라우팅 name을 알 수 있다. 
+                       
+#### 예제 코드 
+https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
+
+## 이름을 가지는 뷰 (Named Views)
+#### 왜 이름을 가지는 뷰를 사용할까?
+때로는 여러 개의 뷰를 중첩하지 않고 동시에 표시해야 하는 경우가 있다.
+
+#### 사용방법
+- 이름이 없는 ```router-view```는 이름으로 ```default```가 주어진다.
+                                  
+#### 예제코드 
+https://jsfiddle.net/posva/6du90epg/
+
+```$router.query```          
+```this.$route.query.returnPath```             
+```$router.hash```           
+```this.bid = this.$route.params.bid```           
+***
+## 예제 
 *** 
 # 예제로 보는 routing 
 ### src/main.js
@@ -111,72 +186,7 @@ export default new VueRouter({
     <a class="delete-card-btn" href="" @click.prevent="onClickDelete">&times;</a>
   </div>
 </template>
-```
-
-### 매칭 우선순위
-동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
-
-## 프로그래밍 방식 네비게이션 (Programmatic Navigation)            
-#### router.push(location, onComplete?, onAbort?)
-- url 이동
-- 이 메소드는 새로운 url을 히스토리 스택에 넣기 때문에 뒤로가기 버튼 동작시 이전 url 이동 
-- ```<router-link :to="home">```을 클릭하면 ```router.push('home')```을 호출하는 것과 같다. 
-- onComplete 탐색이 성공적으로 완료되었을때 호출 
-- onAbort 탐색이 중단되었을때 호출 
-```
-// string
-this.$router.push(`/b/${id}`)
-// object
-this.$router.push({path: 'home'})       
-// 쿼리와 함께 사용, 결과는 /register?plan=private 
-router.push({ path: 'register', query: { plan: 'private' }})
-```           
-                          
-#### router.replace(location)
-- url 이동
-- 단순히 현재 페이지를 전환하는 역할 
-- 현재 url을 대체하기 때문에 히스토리 스택 쌓이지 않음
-- ```<router-linkt :to="about" replcae>```을 클릭하면 ```this.$router.replace('about')```을 호출하는 것과 같다.       
-                                                 
-#### router.go(n)           
-- 숫자만큼 히스토리 스택에서 뒤로가기 or 앞으로 가기(양수: forward, 음수: backward)          
-- 해당 숫자의 url이 스택에 없으면 라우팅 실패     
-```
-// 한 단계 앞으로 간다. history.foward() 와 같다.
-this.$router.go(1)
-// 한 단계 뒤로 간다. history.back() 와 같다.
-this.$router.go(-1)
-```                                           
-
-## 이름을 가지는 라우트 (Named Routes)  
-#### 왜 이름을 가지는 라우트를 사용할까?
-때로는 라우트에 연결하거나 탐색을 수핼 할 때 이름이 있는 라우트를 사용하는것 편리하다.               
-예를 들어 이름을 가지는 라우트를 사용할 경우 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다.                                  
-ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
-
-#### 사용 방법 
-- 라우트에 name을 추가 ex) ```routes: [{ path: '/', name: 'home', component: Home }]``` 
-- 이름을 가진 라우트에 링크 ex) ```<router-link :to="{ name: 'home' }">home</router-link>``` 
-- ```this.$route.name```으로 현재 라우팅 name을 알 수 있다. 
-                       
-#### 예제 코드 
-https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
-
-## 이름을 가지는 뷰 (Named Views)
-#### 왜 이름을 가지는 뷰를 사용할까?
-때로는 여러 개의 뷰를 중첩하지 않고 동시에 표시해야 하는 경우가 있다.
-
-#### 사용방법
-- 이름이 없는 ```router-view```는 이름으로 ```default```가 주어진다.
-                                  
-#### 예제코드 
-https://jsfiddle.net/posva/6du90epg/
-
-```$router.query```          
-```this.$route.query.returnPath```             
-```$router.hash```           
-```this.bid = this.$route.params.bid```           
-                             
+```                             
 ***
 ## 참고
 #### Vue router 공홈              
