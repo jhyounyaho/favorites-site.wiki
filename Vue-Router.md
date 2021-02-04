@@ -16,6 +16,21 @@ new VueRouter({
 ## 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
+## Vue router로 데이터 전달하기
+#### 두 가지 방법 
+vue router로 데이터를 전달하는 방법은 2가지가 있다.
+- query 
+- params 
+                                       
+#### 전달하기
+query            
+```{name: 'Query', query: {name: 'cat', age: 3}}```          
+params             
+```{name: 'Params', params: {name: 'dog', age:4}}```       
+```
+
+```     
+
 ## 프로그래밍 방식 네비게이션 (Programmatic Navigation)            
 #### router.push(location, onComplete?, onAbort?)
 - url 이동
