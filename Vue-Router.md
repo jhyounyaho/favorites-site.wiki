@@ -4,17 +4,60 @@
 ### NPM
 ```npm install vue-router```
 
+## 라우터 객체 생성
+뷰 인스턴스 생성 객체에는 router 속성이 있다. 뷰 라우터를 사용하려면 이 속성으로 뷰 라우터 객체를 넘겨줘야 한다.
+```
+// main.js
+
+import Vue from "vue"
+import App from "./App.vue"
+import router from "./router"
+
+new Vue({
+  el: "#app",
+  render: h => h(App),
+
+  // 라우터 객체를 넘겨준다
+  router,
+})
+```
+                            
+뷰 라우터는 플러그인 형태이기 때문에 Vue.use() 함수를 이용해서 등록한다 
+```
+// router/index.js
+
+import Vue from "vue"
+import VueRouter from "vue-router"
+
+// 뷰 어플리케이션에 라우터 플러그인을 추가한다.
+Vue.use(VueRouter)
+```
+                                     
+VueRouter 클래스 함수로 라우터 객체를 생성한다.        
+```
+// router/index.js
+
+/* 생략 */
+const router = new VueRouter({
+  mode: "history",
+  routes: [
+    { path: "/", component: Home },
+    { path: "*", component: NotFound },
+  ],
+})
+
+export default router
+```
+
 ## 라우터 특성
-Vue 라우터는 기본적으로 ```'루트 URL'/#/'라우터 이름'```의 구조로 되어 있다.                              
-```example.com/#/user``` 여기서 ‘#’ 값을 제외하고 싶으면 아래와 같이 ```mode``` 속성을 추가한다.
+- Vue 라우터는 기본적으로 "해쉬뱅 모드"로 ```'루트 URL'/#/'라우터 이름'```의 구조로 되어 있다.                              
+```example.com/#/user``` 여기서 ‘#’ 값을 제외하고 브라우저 history객체의 pushState() API를 사용하기 위해서는 "history"로 모드값을 설정한다.
 ```
 new VueRouter({
   mode: "history"
 });
-```
-                               
-## 매칭 우선순위
-동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
+```                               
+- ```routes```는 경로와 컴포넌트로 이뤄진 컬렉션이다. 이 컬렉션은 순서가 중요하다. 정의한 순서대로 경로를 매칭하여 컴포넌트를 출력한다. 
 
 ## Vue router로 데이터 전달하기
 #### 두 가지 방법 
