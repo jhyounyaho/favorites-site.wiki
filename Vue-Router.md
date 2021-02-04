@@ -90,7 +90,48 @@ https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 #### 예제코드 
 https://jsfiddle.net/posva/6du90epg/ 
 
-#### Nested Router vs Named Views
+## 중첩된 라우트 (Nested Routes)
+#### 왜 중첩된 라우터를 사용할까?
+라우터를 기준으로 화면을 이동할 때 Nested Router를 이용해서 지정된 하위 컴포넌트를 표시할 수 있다. 물론 컴포넌트의 구조는 Parent - Child 구조여야 한다.
+                         
+#### 사용방법 
+```
+const User = {
+  template: `
+    <div class="user">
+      <h2>User {{ $route.params.id }}</h2>
+      <router-view></router-view>
+    </div>
+  `
+}
+```
+```
+const router = new VueRouter({
+  routes: [
+    { path: '/user/:id', component: User,
+      children: [
+        {
+          // /user/:id/profile 과 일치 할 때
+          // UserProfile은 User의 <router-view> 내에 렌더링 됩니다.
+          path: 'profile',
+          component: UserProfile
+        },
+        {
+          // /user/:id/posts 과 일치 할 때
+          // UserPosts가 User의 <router-view> 내에 렌더링 됩니다.
+          path: 'posts',
+          component: UserPosts
+        }
+      ]
+    }
+  ]
+})
+```
+                             
+#### 예제코드   
+http://jsfiddle.net/yyx990803/L7hscd8h/
+                      
+## Nested Router vs Named Views
 - 특정 URL에 지정된 1개의 컴포넌트가 여러 개의 하위 컴포넌트를 갖는 것을 Nested Router
 - 특정 URL에 여러 개의 컴포넌트를 영역 별로 지정하여 렌더링 하는 것을 Named View
 ![named view](https://user-images.githubusercontent.com/42309919/106830361-4cf11c80-66d1-11eb-8b9f-db9992f77f14.PNG)
