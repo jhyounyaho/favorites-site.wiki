@@ -147,9 +147,16 @@ this.$router.go(-1)
 ```                                           
 
 ## 이름을 가지는 라우트  
-- 라우트에 name을 추가한다. ex) ```routes: [{ path: '/', name: 'home', component: Home }]``` 
+#### 왜 이름을 가지는 라우트를 사용할까?
+때로는 라우트에 연결하거나 탐색을 수핼 할 때 이름이 있는 라우트를 사용하는것 편리하다.               
+예를 들어 이름을 가지는 라우트를 사용할 경우 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다.                                  
+ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
+
+#### 사용 방법 
+- 라우트에 name을 추가 ex) ```routes: [{ path: '/', name: 'home', component: Home }]``` 
+- 이름을 가진 라우트에 링크 ex) ```<router-link :to="{ name: 'home' }">home</router-link>``` 
 - ```this.$route.name```으로 현재 라우팅 name을 알 수 있다. 
-- 예를 들어, 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다. ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
+                       
 #### 예제 코드 
 https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 
