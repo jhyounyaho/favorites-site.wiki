@@ -98,7 +98,7 @@ vue router로 데이터를 전달하는 방법은 2가지가 있다.
 ##### params
 - name형태에서 파라미터를 전달할 때 사용 
 - 주소에 포함된 변수 ex)http://sample/user/evan/post/123
-- 어떤 resource를 식별하고 싶을때 사용              
+- 어떤 resource를 식별하고 싶을때 사용                               
 패턴: /user/:username/post/:post_id                      
 일치하는패스: /user/evan/post/123                               
 $route.params: {username: 'evan', post_id: '123}                 
@@ -106,7 +106,7 @@ $route.params: {username: 'evan', post_id: '123}
 ##### query
 - JSON 형태이며 query string 형태로 전달되는 파라미터 
 - 주소 '?' 이후의 변수 ex)ex)http://sample?user=evan&post=123
-- 정렬이나 필터링을 하고 싶을때 사용 
+- 정렬이나 필터링을 하고 싶을때 사용                        
 패턴: ?user=:username&post=:post_id                                       
 일치하는패스: ?user=evan&post=123                   
 $route.query: {username: 'evan', post_id: '123}          
