@@ -131,7 +131,7 @@ const router = new VueRouter({
 #### 예제코드   
 http://jsfiddle.net/yyx990803/L7hscd8h/
                       
-## Nested Router vs Named Views
+## Nested Routes vs Named Views
 - 특정 URL에 지정된 1개의 컴포넌트가 여러 개의 하위 컴포넌트를 갖는 것을 Nested Router
 - 특정 URL에 여러 개의 컴포넌트를 영역 별로 지정하여 렌더링 하는 것을 Named View
 ![named view](https://user-images.githubusercontent.com/42309919/106830361-4cf11c80-66d1-11eb-8b9f-db9992f77f14.PNG)
