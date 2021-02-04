@@ -262,7 +262,9 @@ const router = new VueRouter({
   ]
 })
 ```
-                             
+#### 결과화면 
+![routing](https://user-images.githubusercontent.com/42309919/106849201-9f443480-66f5-11eb-9de5-2d3fd0c9c956.PNG)
+                         
 #### 예제코드   
 http://jsfiddle.net/yyx990803/L7hscd8h/
                       
