@@ -272,12 +272,7 @@ http://jsfiddle.net/yyx990803/L7hscd8h/
 ![named view](https://user-images.githubusercontent.com/42309919/106830361-4cf11c80-66d1-11eb-8b9f-db9992f77f14.PNG)
 
 
-                            
-
-```$router.query```          
-```this.$route.query.returnPath```             
-```$router.hash```           
-```this.bid = this.$route.params.bid```           
+                      
 ***
 ## 예제 
 *** 
