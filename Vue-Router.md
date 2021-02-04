@@ -28,8 +28,38 @@ query
 params             
 ```{name: 'Params', params: {name: 'dog', age:4}}```       
 ```
+<template>
+  <div>
+    <span @click="clickList">Query</span>
+    <router-link :to="{name: 'Query', query: {name: 'cat', age: 3}}">
+      Query 선언적 방식
+    </router-link>
+    <span @click="clickParams">params</span>
+    <router-link :to="{name: 'Params', params: {name: 'dog', age:4}}">
+      params 선언적 방식
+    </router-link>
+  </div>
+</template>
 
+<script>
+    export default {
+        name: 'Main',
+        methods: {
+            clickList () {
+                this.$router.push({name: 'Query', query: {name: 'cat', age: 3}})
+            },
+            clickParams () {
+                this.$router.push({name: 'Params', params: {name: 'dog', age:4}})
+            }
+        }
+    }
+</script>
 ```     
+#### 받기
+query                                   
+```{{ $route.query.name }}```                 
+params                            
+```{{ $route.parmas.name }}```             
 
 ## 프로그래밍 방식 네비게이션 (Programmatic Navigation)            
 #### router.push(location, onComplete?, onAbort?)
@@ -274,3 +304,5 @@ export default new VueRouter({
 https://router.vuejs.org/kr/
 #### Vue.js 입문서 - 프론트엔드 개발자를 위한
 https://joshua1988.github.io/web-development/vuejs/vuejs-tutorial-for-beginner/
+#### vue router로 데이터 전달하기
+https://velog.io/@skyepodium/vue-router%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EB%8B%AC%ED%95%98%EA%B8%B0-eskrsmr3
