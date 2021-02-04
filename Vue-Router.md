@@ -162,6 +162,16 @@ ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
 #### 예제 코드 
 https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 
+## 이름을 가지는 뷰
+#### 왜 이름을 가지는 뷰를 사용할까?
+때로는 여러 개의 뷰를 중첩하지 않고 동시에 표시해야 하는 경우가 있다.
+
+#### 사용방법
+- 이름이 없는 ```router-view```는 이름으로 ```default```가 주어진다.
+                                  
+#### 예제코드 
+https://jsfiddle.net/posva/6du90epg/
+
 ```$router.query```          
 ```this.$route.query.returnPath```             
 ```$router.hash```           
