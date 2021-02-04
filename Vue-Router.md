@@ -29,7 +29,7 @@ this.$router.push(`/b/${id}`)
 // object
 this.$router.push({path: 'home'})       
 // 쿼리와 함께 사용, 결과는 /register?plan=private 
-// 체크방법: this.$router.query 
+// 체크방법: this.$route.query 
 router.push({ path: 'register', query: { plan: 'private' }})
 ```           
                           
