@@ -116,7 +116,7 @@ export default new VueRouter({
 ### 매칭 우선순위
 동일한 url이 여러 라우트와 일치하는 경우, 경로가 **더 먼저 정의** 될수록 우선 순위가 높아진다. 
 
-## 프로그래밍 방식 네비게이션            
+## 프로그래밍 방식 네비게이션 (Programmatic Navigation)            
 #### router.push(location, onComplete?, onAbort?)
 - url 이동
 - 이 메소드는 새로운 url을 히스토리 스택에 넣기 때문에 뒤로가기 버튼 동작시 이전 url 이동 
@@ -148,7 +148,7 @@ this.$router.go(1)
 this.$router.go(-1)
 ```                                           
 
-## 이름을 가지는 라우트  
+## 이름을 가지는 라우트 (Named Routes)  
 #### 왜 이름을 가지는 라우트를 사용할까?
 때로는 라우트에 연결하거나 탐색을 수핼 할 때 이름이 있는 라우트를 사용하는것 편리하다.               
 예를 들어 이름을 가지는 라우트를 사용할 경우 현재 라우팅 name으로 페이지별 리스트를 가져올 수 있다.                                  
@@ -162,7 +162,7 @@ ex) ```this.$store.dispatch('FETCH_LIST', this.$route.name)```
 #### 예제 코드 
 https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 
-## 이름을 가지는 뷰
+## 이름을 가지는 뷰 (Named Views)
 #### 왜 이름을 가지는 뷰를 사용할까?
 때로는 여러 개의 뷰를 중첩하지 않고 동시에 표시해야 하는 경우가 있다.
 
