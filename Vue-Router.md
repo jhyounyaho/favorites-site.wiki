@@ -5,9 +5,8 @@
 ```npm install vue-router```
 
 ## 라우터 특성
-Vue 라우터는 기본적으로 ```'루트 URL'/#/'라우터 이름'```의 구조로 되어 있다.
-```example.com/#/user```
-여기서 ‘#’ 값을 제외하고 싶으면 아래와 같이 ```mode``` 속성을 추가한다.
+Vue 라우터는 기본적으로 ```'루트 URL'/#/'라우터 이름'```의 구조로 되어 있다.                              
+```example.com/#/user``` 여기서 ‘#’ 값을 제외하고 싶으면 아래와 같이 ```mode``` 속성을 추가한다.
 ```
 new VueRouter({
   mode: "history"
