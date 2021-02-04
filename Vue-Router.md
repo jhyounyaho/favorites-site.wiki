@@ -163,5 +163,9 @@ https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 ```$router.query```          
 ```this.$route.query.returnPath```             
 ```$router.hash```           
-```this.bid = this.$route.params.bid```                  
-
+```this.bid = this.$route.params.bid```           
+                             
+***
+## 참고
+Vue router 공홈 
+https://router.vuejs.org/kr/
