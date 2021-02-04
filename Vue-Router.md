@@ -65,13 +65,38 @@ https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js
 
 ## 이름을 가지는 뷰 (Named Views)
 #### 왜 이름을 가지는 뷰를 사용할까?
-때로는 여러 개의 뷰를 중첩하지 않고 동시에 표시해야 하는 경우가 있다.
-
+특정 url로 이동했을 때 여러 개의 컴포넌트를 중첩하지 않고 동시에 표시할 수 있는 방법이다.
+                                      
 #### 사용방법
 - 이름이 없는 ```router-view```는 이름으로 ```default```가 주어진다.
-                                  
+```
+<div id="app">
+  <router-view name="appHeader"></router-view>
+  <router-view></router-view>
+  <router-view name="appFooter"></router-view>
+</div>
+```      
+```
+{
+  path : '/home',
+  // Named Router
+  components: {
+    appHeader: AppHeader,
+    default: Body,
+    appFooter: AppFooter
+  }
+},
+```                            
 #### 예제코드 
-https://jsfiddle.net/posva/6du90epg/
+https://jsfiddle.net/posva/6du90epg/ 
+
+#### Nested Router vs Named Views
+- 특정 URL에 지정된 1개의 컴포넌트가 여러 개의 하위 컴포넌트를 갖는 것을 Nested Router
+- 특정 URL에 여러 개의 컴포넌트를 영역 별로 지정하여 렌더링 하는 것을 Named View
+![named view](https://user-images.githubusercontent.com/42309919/106830361-4cf11c80-66d1-11eb-8b9f-db9992f77f14.PNG)
+
+
+                            
 
 ```$router.query```          
 ```this.$route.query.returnPath```             
@@ -191,3 +216,5 @@ export default new VueRouter({
 ## 참고
 #### Vue router 공홈              
 https://router.vuejs.org/kr/
+#### Vue.js 입문서 - 프론트엔드 개발자를 위한
+https://joshua1988.github.io/web-development/vuejs/vuejs-tutorial-for-beginner/
