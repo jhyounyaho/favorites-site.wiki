@@ -1,14 +1,52 @@
 return 관련 코드와 관련해 Promise 에 대해 조사
 
 ## Promise 란?
- 프로미스는 자바스크립트 비동기 처리에 사용되는 객체입니다. 여기서 자바스크립트의 비동기 처리란 ‘특정 코드의 실행이 완료될 때까지 기다리지 않고 다음 코드를 먼저 수행하는 자바스크립트의 특성’을 의미합니다.           
+ 프로미스는 자바스크립트 **비동기 처리**에 사용되는 객체입니다. 여기서 자바스크립트의 비동기 처리란 ‘특정 코드의 실행이 완료될 때까지 기다리지 않고 다음 코드를 먼저 수행하는 자바스크립트의 특성’을 의미합니다.           
  프로미스가 생성될 때 꼭 알 수 있지는 않은 값을 위한 대리자로, 비동기 연산이 종료된 이후의 결과값이나 실패 이유를 처리하기 위한 처리기를 연결할 수 있도록 합니다. 프로미스를 사용하면 비동기 메서드에서 마치 동기 메서드처럼 값을 반환할 수 있습니다. 다만 최종 결과를 반환하지는 않고, 대신 프로미스를 반환해서 미래의 어떤 시점에 결과를 제공합니다.       
              
-## Promise 상태
-- 대기(pending): 이행하거나 거부되지 않은 초기 상태.
-- 이행(fulfilled): 연산이 성공적으로 완료됨.
-- 거부(rejected): 연산이 실패함.
+## Promise 3가지 상태 
+- 대기(pending): 비동기 처리 로직이 아직 완료되지 않은 상태 
+- 이행(fulfilled): 비동기 처리가 완료되어 프로미스가 결과 값을 반환해준 상태 
+- 거부(rejected): 비동기 처리가 실패하거나 오류가 발생한 상태
 
+### 대기(Pending)
+먼저 아래와 같이 ```new Promise()``` 메서드를 호출하면 대기(Pending) 상태가 됩니다.
+```new Promise();```
+              
+### 이행(fulfilled)
+여기서 콜백 함수의 인자인 ```resolve()```실행하면 이행(Fulfilled) 상태가 됩니다.
+이행 상태가 되면 ```then()```을 이용하여 처리 결과 값을 받을 수 있습니다.
+```
+function getData() {
+  return new Promise(function(resolve, reject) {
+    var data = 100;
+    resolve(data);
+  });
+}
+
+// resolve()의 결과 값 data를 resolvedData로 받음
+getData().then(function(resolvedData) {
+  console.log(resolvedData); // 100
+});
+```
+
+### 거부/실패(rejected)
+여기서 콜백 함수의 인자인 ```reject()```실행하면 호출 거부/실패(rejected) 상태가 됩니다.
+실패 상태가 되면 실패한 이유(실패 처리의 결과 값)를 ```catch()```로 받을 수 있습니다.
+```
+function getData() {
+  return new Promise(function(resolve, reject) {
+    reject(new Error("Request is failed"));
+  });
+}
+
+// reject()의 결과 값 Error를 err에 받음
+getData().then().catch(function(err) {
+  console.log(err); // Error: Request is failed
+});
+```
+
+                            
 ## javascript 비동기 처리
 - 콜백함수
 - promise(ES6)
