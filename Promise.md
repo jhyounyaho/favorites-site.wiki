@@ -15,6 +15,44 @@
 
 ## fetch / axios 
 
+*** 
+## 예제로 알아보자!
+##### src/api/index.js 
+```
+import axios from "axios";
+
+const config = {
+    baseUrl : 'https://pokeapi.co/api/v2/pokemon',
+}
+
+// 포켓몬 정보 API
+function fetchPokeInfo(id) {
+    return axios.get(`${config.baseUrl}/${id}`)
+}
+
+export {
+    fetchPokeInfo,
+}
+```
+##### src/store/actions.js
+```
+import {
+    fetchPokeInfo,
+} from '../api/index.js'
+
+export default {
+    // 포켓몬 정보
+    FETCH_POKE_INFO({ commit }, id) {
+        fetchPokeInfo(id)
+            .then(({ data }) => {
+                commit('GET_POKE_INFO', data)
+                return data;
+            })
+            .catch(err => console.log(err))
+    },
+}
+```
+
 ***
 ## 참고
 ### [번역] async/await 를 사용하기 전에 promise를 이해하기
