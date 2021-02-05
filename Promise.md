@@ -26,21 +26,17 @@ function getData() {
   return new Promise(function(resolve, reject) {
     $.get('url 주소/products/1', function(response) {
       if (response) {
-        resolve(response); // 성공 
+        resolve(response); // 이행
       }
-      reject(new Error("Request is failed")); // 실패 
+      reject(new Error("Request is failed")); // 거부
     });
   });
 }
 
 // 위 $.get() 호출 결과에 따라 'response' 또는 'Error' 출력
 getData()
-.then(function(data) { 
-  console.log(data); // 성공 response 값 출력
-})
-.catch(function(err) {
-  console.error(err); // 실패 Error 출력
-});
+  .then(data => console.log(data)) // 이행 response 값 출력
+  .catch(err => console.error(err)) // 거부 Error 출력
 ```
                             
 ## javascript 비동기 처리
