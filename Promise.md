@@ -1,3 +1,10 @@
+## javascript 비동기 처리
+- 콜백함수
+- promise(ES6)
+- Asnyc / Await(ES7)
+
+## fetch / axios 
+
 ***
 ## 참고
 ### [번역] async/await 를 사용하기 전에 promise를 이해하기
