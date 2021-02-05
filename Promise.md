@@ -1,3 +1,9 @@
+추가적으로 봐야 할 것 
+- poke-api return 없앴을 경우 console에 어떤게 찍히는지 확인
+- 그것을 통해 해당 return 은 어떤 역할인지 확인
+- promise에서의 return 확인 
+- return 꼭 있어야하나, 없애도 되나? 등을 확인하면서 내용 추가하기 
+
 return 관련 코드와 관련해 Promise 에 대해 조사
 
 ## javascript
