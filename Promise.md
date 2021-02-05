@@ -10,42 +10,38 @@ return 관련 코드와 관련해 Promise 에 대해 조사
 - 거부(rejected): 비동기 처리가 실패하거나 오류가 발생한 상태
 
 ### 대기(Pending)
-먼저 아래와 같이 ```new Promise()``` 메서드를 호출하면 대기(Pending) 상태가 됩니다.
-```new Promise();```
-              
+먼저 ```new Promise()``` 메서드를 호출하면 대기(Pending) 상태가 됩니다.                                  
+                         
 ### 이행(fulfilled)
 여기서 콜백 함수의 인자인 ```resolve()```실행하면 이행(Fulfilled) 상태가 됩니다.
 이행 상태가 되면 ```then()```을 이용하여 처리 결과 값을 받을 수 있습니다.
-```
-function getData() {
-  return new Promise(function(resolve, reject) {
-    var data = 100;
-    resolve(data);
-  });
-}
-
-// resolve()의 결과 값 data를 resolvedData로 받음
-getData().then(function(resolvedData) {
-  console.log(resolvedData); // 100
-});
-```
-
+                                                            
 ### 거부/실패(rejected)
 여기서 콜백 함수의 인자인 ```reject()```실행하면 호출 거부/실패(rejected) 상태가 됩니다.
 실패 상태가 되면 실패한 이유(실패 처리의 결과 값)를 ```catch()```로 받을 수 있습니다.
+                
+### 프로미스 코드 예제
 ```
 function getData() {
   return new Promise(function(resolve, reject) {
-    reject(new Error("Request is failed"));
+    $.get('url 주소/products/1', function(response) {
+      if (response) {
+        resolve(response); // 성공 
+      }
+      reject(new Error("Request is failed")); // 실패 
+    });
   });
 }
 
-// reject()의 결과 값 Error를 err에 받음
-getData().then().catch(function(err) {
-  console.log(err); // Error: Request is failed
+// 위 $.get() 호출 결과에 따라 'response' 또는 'Error' 출력
+getData()
+.then(function(data) { 
+  console.log(data); // 성공 response 값 출력
+})
+.catch(function(err) {
+  console.error(err); // 실패 Error 출력
 });
 ```
-
                             
 ## javascript 비동기 처리
 - 콜백함수
