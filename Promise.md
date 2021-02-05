@@ -77,3 +77,5 @@ https://velog.io/@change/JavaScript-asyncawait%EC%97%90-%EB%8C%80%ED%95%B4%EC%84
 https://joshua1988.github.io/web-development/javascript/promise-for-beginners/
 ### Returning data from Axios API
 https://stackoverflow.com/questions/48980380/returning-data-from-axios-api
+### 자바스크립트 Promise 이해하기
+https://zzossig.io/posts/javascript/what_is_the_promise/
