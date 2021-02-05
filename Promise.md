@@ -38,7 +38,35 @@ getData()
   .then(data => console.log(data)) // 이행 response 값 출력
   .catch(err => console.error(err)) // 거부 Error 출력
 ```
-                            
+         
+## 여러개의 프로미스 연결하기 (Promise Chaining)
+```
+getData(userInfo)
+  .then(parseValue)
+  .then(auth)
+  .then(diaplay);
+```
+
+## 프로미스의 에러 처리 방법 
+아래 2가지 방법 모두 프로미스의 reject() 메서드가 호출되어 실패 상태가 된 경우에 실행된다.             
+**더 많은 예외 처리 상황을 위해 프로미스 catch()로 예외 처리 하는 것을 권장한다.**              
+1.then()의 두 번째 인자로 에러를 처리하는 방법        
+```
+getData().then(function() {
+  // ...
+}, function(err) {
+  console.log(err);
+});
+```                
+2.catch()를 이용하는 방법                 
+```
+getData().then().catch(function(err) {
+  console.log(err);
+});
+```
+ 
+
+                   
 ## javascript 비동기 처리
 - 콜백함수
 - promise(ES6)
